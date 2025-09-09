@@ -1,0 +1,16 @@
+source:
+  type: postgres
+  config:
+    host_port: localhost:5432
+    database: ecommerce_db
+    username: postgres
+    password: "${POSTGRES_PASSWORD}"
+    options:
+      include_views: true
+      include_tables: true
+      include_materialized_views: true
+
+sink:
+  type: datahub-rest
+  config:
+    server: "http://localhost:8080"
